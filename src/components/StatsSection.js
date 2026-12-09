@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useEffect, useRef, useState } from "react";
 import "./StatsSection.css";
 
@@ -11,16 +13,15 @@ function StatsSection() {
   const targetProjects = 2000;
   const targetClients = 300;
 
-  /* Trigger when section enters viewport */
   useEffect(() => {
     const observer = new IntersectionObserver(
-      entries => {
+      (entries) => {
         if (entries[0].isIntersecting) {
           setStartCount(true);
           observer.disconnect();
         }
       },
-      { threshold: 0.4 }
+      { threshold: 0.3 }
     );
 
     if (sectionRef.current) {
@@ -30,11 +31,11 @@ function StatsSection() {
     return () => observer.disconnect();
   }, []);
 
-  /* Counter Animation */
   useEffect(() => {
     if (!startCount) return;
 
     const duration = 2000;
+    const intervals = [];
 
     const animateCounter = (setter, target) => {
       let start = 0;
@@ -50,35 +51,39 @@ function StatsSection() {
           setter(Math.floor(start));
         }
       }, 20);
+
+      intervals.push(counter);
     };
 
     animateCounter(setProjects, targetProjects);
     animateCounter(setClients, targetClients);
 
+    return () => intervals.forEach(clearInterval);
   }, [startCount]);
 
   return (
     <section className="stats-section" ref={sectionRef}>
-      <div className="stats-container">
+      <div className="vx-container">
+        <div className="stats-container">
+          {/* PROJECTS BOX */}
+          <div className="stats-box projects-box">
+            <h2 className="stats-number">{projects}+</h2>
+            <p className="stats-title">Successful Projects</p>
+            <p className="stats-desc">
+              We deliver scalable and secure solutions tailored to business
+              needs.
+            </p>
+          </div>
 
-        {/* PROJECTS BOX */}
-        <div className="stats-box projects-box">
-          <h2 className="stats-number">{projects}+</h2>
-          <p className="stats-title">Successful Projects</p>
-          <p className="stats-desc">
-            We deliver scalable and secure solutions tailored to business needs.
-          </p>
+          {/* CLIENTS BOX */}
+          <div className="stats-box clients-box">
+            <h2 className="stats-number">{clients}+</h2>
+            <p className="stats-title">Happy Clients</p>
+            <p className="stats-desc">
+              Trusted by startups and enterprises worldwide for innovation.
+            </p>
+          </div>
         </div>
-
-        {/* CLIENTS BOX */}
-        <div className="stats-box clients-box">
-          <h2 className="stats-number">{clients}+</h2>
-          <p className="stats-title">Happy Clients</p>
-          <p className="stats-desc">
-            Trusted by startups and enterprises worldwide for innovation.
-          </p>
-        </div>
-
       </div>
     </section>
   );

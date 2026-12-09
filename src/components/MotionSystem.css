@@ -1,0 +1,320 @@
+/* =========================================================
+   VISIONX SILK-SMOOTH GPU MOTION SYSTEM
+   ========================================================= */
+
+/* Top Reading Laser Beam */
+.vx-scroll-beam-wrap {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  z-index: 1200;
+  pointer-events: none;
+  background: transparent;
+}
+
+.vx-scroll-beam {
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  transform: scale3d(0, 1, 1);
+  background: linear-gradient(90deg, #0d47a1 0%, #2563eb 50%, #38bdf8 100%);
+  box-shadow: 0 0 8px rgba(56, 189, 248, 0.45);
+  will-change: transform;
+}
+
+/* Floating Orbital Scroll-to-Top Ring */
+.vx-scroll-orb {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 10px 28px rgba(10, 36, 99, 0.16),
+    0 0 0 1px rgba(13, 71, 161, 0.12);
+  color: #0d47a1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 950;
+  opacity: 0;
+  transform: translate3d(0, 16px, 0) scale(0.86);
+  pointer-events: none;
+  transition: opacity 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.25s ease,
+    color 0.25s ease,
+    box-shadow 0.28s ease;
+}
+
+.vx-scroll-orb.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  pointer-events: auto;
+}
+
+.vx-scroll-orb:hover {
+  background: #0d47a1;
+  color: #ffffff;
+  transform: translate3d(0, -3px, 0) scale(1.05);
+  box-shadow: 0 14px 34px rgba(13, 71, 161, 0.3);
+}
+
+.vx-scroll-orb-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.vx-scroll-orb-track {
+  fill: none;
+  stroke: rgba(13, 71, 161, 0.14);
+  stroke-width: 2.5;
+}
+
+.vx-scroll-orb:hover .vx-scroll-orb-track {
+  stroke: rgba(255, 255, 255, 0.24);
+}
+
+.vx-scroll-orb-progress {
+  fill: none;
+  stroke: #2563eb;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  transition: stroke 0.25s ease;
+}
+
+.vx-scroll-orb:hover .vx-scroll-orb-progress {
+  stroke: #60a5fa;
+}
+
+.vx-scroll-orb-arrow {
+  position: relative;
+  z-index: 1;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.vx-scroll-orb:hover .vx-scroll-orb-arrow {
+  transform: translate3d(0, -2px, 0);
+}
+
+/* =========================================================
+   GPU-COMPOSITED PER-CONTAINER KEYFRAMES (ZERO BLUR REPAINT)
+   ========================================================= */
+
+@keyframes vxRevealBlurUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0) scale(0.988);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes vxRevealCascade {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes vxRevealFlipUp {
+  0% {
+    opacity: 0;
+    transform: perspective(950px) rotateX(6deg) translate3d(0, 28px, 0) scale(0.965);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(950px) rotateX(0deg) translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes vxRevealSlideLeft {
+  0% {
+    opacity: 0;
+    transform: translate3d(-28px, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes vxRevealSlideRight {
+  0% {
+    opacity: 0;
+    transform: translate3d(28px, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes vxRevealPop {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes vxRevealFloatIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+/* Pending hidden states */
+[data-vx-anim][data-vx-state="pending"] {
+  opacity: 0;
+}
+
+[data-vx-anim="blur-up"][data-vx-state="visible"] {
+  animation: vxRevealBlurUp 0.72s cubic-bezier(0.16, 1, 0.3, 1) var(--vx-delay, 0ms) backwards;
+}
+
+[data-vx-anim="cascade"][data-vx-state="visible"] {
+  animation: vxRevealCascade 0.72s cubic-bezier(0.16, 1, 0.3, 1) var(--vx-delay, 0ms) backwards;
+}
+
+[data-vx-anim="flip-up"][data-vx-state="visible"] {
+  animation: vxRevealFlipUp 0.78s cubic-bezier(0.16, 1, 0.3, 1) var(--vx-delay, 0ms) backwards;
+}
+
+[data-vx-anim="slide-left"][data-vx-state="visible"] {
+  animation: vxRevealSlideLeft 0.74s cubic-bezier(0.16, 1, 0.3, 1) var(--vx-delay, 0ms) backwards;
+}
+
+[data-vx-anim="slide-right"][data-vx-state="visible"] {
+  animation: vxRevealSlideRight 0.74s cubic-bezier(0.16, 1, 0.3, 1) var(--vx-delay, 0ms) backwards;
+}
+
+[data-vx-anim="pop"][data-vx-state="visible"] {
+  animation: vxRevealPop 0.56s cubic-bezier(0.16, 1, 0.3, 1) var(--vx-delay, 0ms) backwards;
+}
+
+[data-vx-anim="float-in"][data-vx-state="visible"] {
+  animation: vxRevealFloatIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) var(--vx-delay, 0ms) backwards;
+}
+
+/* Lens Photo Settling + Smooth GPU Hover Scale */
+[data-vx-anim="lens"] img {
+  transition: transform 0.78s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-vx-anim="lens"][data-vx-state="pending"] img {
+  transform: scale3d(1.06, 1.06, 1);
+}
+
+[data-vx-anim="lens"][data-vx-state="visible"] img {
+  transform: scale3d(1, 1, 1);
+}
+
+/* =========================================================
+   BUTTERY LERPED 3D CONTAINER TILT + LIFT
+   Only elevates compositor layer on hover
+   ========================================================= */
+
+[data-vx-tilt="true"] {
+  transform-style: preserve-3d;
+  transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.28s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  [data-vx-tilt="true"]:hover {
+    will-change: transform;
+    transition: box-shadow 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 0.28s ease;
+    transform: perspective(950px) rotateX(var(--vx-rx, 0deg))
+      rotateY(var(--vx-ry, 0deg)) translate3d(0, var(--vx-ty, 0px), 0);
+  }
+}
+
+/* =========================================================
+   TACTILE CURSOR SPOTLIGHT SHEEN (Desktop Cards)
+   ========================================================= */
+
+[data-vx-spotlight="true"] {
+  position: relative;
+}
+
+[data-vx-spotlight="true"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 3;
+  opacity: 0;
+  background: radial-gradient(
+    420px circle at var(--vx-mx, 50%) var(--vx-my, 50%),
+    rgba(56, 189, 248, 0.14),
+    rgba(37, 99, 235, 0.05) 38%,
+    transparent 65%
+  );
+  transition: opacity 0.32s ease;
+}
+
+[data-vx-spotlight="true"]:hover::after {
+  opacity: 1;
+}
+
+.cyber-card-body[data-vx-spotlight="true"]::after,
+.software-card-body[data-vx-spotlight="true"]::after {
+  background: radial-gradient(
+    360px circle at var(--vx-mx, 50%) var(--vx-my, 50%),
+    rgba(37, 99, 235, 0.1),
+    transparent 62%
+  );
+}
+
+@media (max-width: 768px) {
+  .vx-scroll-orb {
+    right: 16px;
+    bottom: 16px;
+    width: 42px;
+    height: 42px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vx-scroll-beam,
+  [data-vx-anim],
+  [data-vx-anim] img,
+  [data-vx-tilt="true"],
+  [data-vx-spotlight="true"]::after {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}

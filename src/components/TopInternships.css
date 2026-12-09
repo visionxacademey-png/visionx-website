@@ -1,0 +1,406 @@
+/* NEW WORKS (Infosys "TOP STORIES" Peeking Horizontal Showcase) */
+.new-works-section {
+  --nw-card-width: min(980px, 78vw);
+  --nw-gap: 36px;
+  background: #dce4f1;
+  padding: 56px 0 68px;
+  overflow: hidden;
+  user-select: none;
+}
+
+.new-works-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 4%;
+}
+
+/* Header Row */
+.new-works-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+}
+
+.new-works-eyebrow {
+  margin: 0;
+  font-size: clamp(16px, 1.5vw, 20px);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #172554;
+}
+
+/* Pager Controls */
+.new-works-pager {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.nw-arrow-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  border: 1px solid #172554;
+  background: rgba(255, 255, 255, 0.35);
+  color: #172554;
+  font-size: 14px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(23, 37, 84, 0.1);
+  transition: all 0.2s ease;
+}
+
+.nw-arrow-btn:hover:not(:disabled) {
+  background: #172554;
+  color: #ffffff;
+  transform: translateY(-2px) scale(1.04);
+}
+
+.nw-arrow-btn:disabled {
+  border-color: rgba(23, 37, 84, 0.22);
+  color: rgba(23, 37, 84, 0.32);
+  background: transparent;
+  box-shadow: none;
+  cursor: default;
+}
+
+.nw-counter {
+  font-size: 13px;
+  color: #475569;
+  font-weight: 500;
+  min-width: 34px;
+  text-align: center;
+}
+
+.nw-counter strong {
+  color: #172554;
+  font-weight: 600;
+}
+
+/* Carousel Viewport & Track */
+.new-works-viewport {
+  overflow: visible;
+  cursor: grab;
+}
+
+.new-works-viewport:active {
+  cursor: grabbing;
+}
+
+.new-works-track {
+  display: flex;
+  align-items: center;
+  gap: var(--nw-gap);
+  transition: transform 0.95s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes vxNwDeckIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(34px, 0, 0) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.new-works-section[data-vx-deck="pending"] .nw-card {
+  opacity: 0;
+}
+
+.new-works-section[data-vx-deck="visible"] .nw-card {
+  animation: vxNwDeckIn 0.72s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.new-works-section[data-vx-deck="visible"] .nw-card:nth-child(2) {
+  animation-delay: 80ms;
+}
+
+.new-works-section[data-vx-deck="visible"] .nw-card:nth-child(3) {
+  animation-delay: 160ms;
+}
+
+.new-works-section[data-vx-deck="visible"] .nw-card:nth-child(4) {
+  animation-delay: 240ms;
+}
+
+/* Card */
+.nw-card {
+  flex: 0 0 var(--nw-card-width);
+  height: 320px;
+  border-radius: 14px;
+  background: #eff4fb;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.06);
+  display: grid;
+  grid-template-columns: 35% 65%;
+  overflow: hidden;
+  transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.6s ease, box-shadow 0.4s ease;
+}
+
+.nw-card.is-peek {
+  transform: scale(0.84);
+  transform-origin: left center;
+  opacity: 0.92;
+  cursor: pointer;
+}
+
+.nw-card.is-peek:hover {
+  opacity: 1;
+}
+
+/* Card Visual Artwork Left Column */
+.nw-card-art {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.nw-card-art img {
+  transition: transform 0.78s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nw-card:hover .nw-card-art img {
+  transform: scale3d(1.06, 1.06, 1);
+}
+
+.nw-card-art::before,
+.nw-card-art::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+
+/* Art 0: Swirling iridescent glass wave (like Macy's card) */
+.nw-art-0 {
+  background: radial-gradient(circle at 25% 25%, #fed7aa 0%, transparent 50%),
+    radial-gradient(circle at 75% 80%, #0284c7 0%, transparent 55%),
+    linear-gradient(135deg, #f8fafc 0%, #bfdbfe 52%, #e0f2fe 100%);
+}
+.nw-art-0::before {
+  width: 260px;
+  height: 260px;
+  left: -40px;
+  top: 20px;
+  border-radius: 50%;
+  border: 26px solid rgba(37, 99, 235, 0.28);
+  box-shadow: inset 0 0 28px rgba(251, 146, 60, 0.35);
+}
+.nw-art-0::after {
+  width: 190px;
+  height: 190px;
+  right: -45px;
+  bottom: -35px;
+  border-radius: 50%;
+  border: 18px solid rgba(14, 165, 233, 0.38);
+}
+
+/* Art 1: Glowing blue/magenta layered blocks (like peeking card in screenshot) */
+.nw-art-1 {
+  background: radial-gradient(circle at 30% 35%, #ec4899 0%, transparent 45%),
+    radial-gradient(circle at 70% 65%, #06b6d4 0%, transparent 48%),
+    linear-gradient(145deg, #090d28 0%, #1e1b4b 55%, #0f172a 100%);
+}
+.nw-art-1::before {
+  width: 110px;
+  height: 130px;
+  left: 22%;
+  top: 18%;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #ec4899 0%, #6366f1 100%);
+  box-shadow: 42px 24px 0 rgba(56, 189, 248, 0.65),
+    -26px 46px 0 rgba(37, 99, 235, 0.7);
+  opacity: 0.85;
+}
+.nw-art-1::after {
+  width: 90px;
+  height: 90px;
+  right: 14%;
+  bottom: 16%;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #22d3ee, #3b82f6);
+  opacity: 0.78;
+}
+
+/* Art 2: Deep cyan/emerald cyber shield rings */
+.nw-art-2 {
+  background: radial-gradient(circle at 50% 45%, #14b8a6 0%, transparent 52%),
+    radial-gradient(circle at 20% 80%, #2563eb 0%, transparent 50%),
+    linear-gradient(135deg, #042f2e 0%, #0f172a 70%, #172554 100%);
+}
+.nw-art-2::before {
+  width: 180px;
+  height: 180px;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 18px solid rgba(45, 212, 191, 0.35);
+}
+.nw-art-2::after {
+  width: 96px;
+  height: 96px;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, #5eead4 0%, #0d9488 70%);
+  opacity: 0.75;
+}
+
+/* Art 3: Violet/indigo diagonal light beams */
+.nw-art-3 {
+  background: radial-gradient(circle at 75% 25%, #a855f7 0%, transparent 48%),
+    radial-gradient(circle at 20% 75%, #38bdf8 0%, transparent 52%),
+    linear-gradient(135deg, #0f172a 0%, #312e81 55%, #1e1b4b 100%);
+}
+.nw-art-3::before {
+  width: 240px;
+  height: 90px;
+  left: -30px;
+  top: 32%;
+  background: linear-gradient(90deg, rgba(56, 189, 248, 0.5), rgba(168, 85, 247, 0.45));
+  transform: rotate(-28deg);
+  border-radius: 999px;
+}
+
+/* Art 4: Warm amber/gold & royal blue data waves */
+.nw-art-4 {
+  background: radial-gradient(circle at 30% 30%, #f59e0b 0%, transparent 48%),
+    radial-gradient(circle at 75% 70%, #2563eb 0%, transparent 55%),
+    linear-gradient(135deg, #eff6ff 0%, #dbeafe 55%, #fef3c7 100%);
+}
+.nw-art-4::before {
+  width: 210px;
+  height: 210px;
+  right: -50px;
+  top: -40px;
+  border-radius: 50%;
+  border: 22px solid rgba(37, 99, 235, 0.25);
+}
+
+/* Art 5: Indigo/coral crystalline prism */
+.nw-art-5 {
+  background: radial-gradient(circle at 70% 35%, #f43f5e 0%, transparent 45%),
+    radial-gradient(circle at 25% 70%, #6366f1 0%, transparent 55%),
+    linear-gradient(135deg, #1e1b4b 0%, #0f172a 65%, #312e81 100%);
+}
+.nw-art-5::before {
+  width: 150px;
+  height: 150px;
+  left: 22%;
+  top: 24%;
+  border-radius: 24px;
+  transform: rotate(35deg);
+  background: linear-gradient(135deg, rgba(244, 63, 94, 0.45), rgba(99, 102, 241, 0.55));
+}
+
+/* Card Right Content Column */
+.nw-card-content {
+  padding: 36px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.nw-card-content h3 {
+  margin: 0 0 11px;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: #172554;
+}
+
+.nw-card-content p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.58;
+  color: #334155;
+  max-width: 520px;
+}
+
+.nw-read-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  font-size: 14px;
+  font-weight: 500;
+  color: #172554;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.nw-read-more:hover {
+  color: #0d47a1;
+}
+
+.nw-read-arrow {
+  text-decoration: none;
+  display: inline-block;
+  font-size: 13px;
+  transition: transform 0.2s ease;
+}
+
+.nw-read-more:hover .nw-read-arrow {
+  transform: translate(2px, -2px);
+}
+
+/* Tablet */
+@media screen and (max-width: 1024px) {
+  .new-works-section {
+    --nw-card-width: min(740px, 82vw);
+    --nw-gap: 24px;
+  }
+
+  .nw-card {
+    height: 280px;
+  }
+
+  .nw-card-content {
+    padding: 28px 32px;
+  }
+}
+
+/* Mobile */
+@media screen and (max-width: 768px) {
+  .new-works-section {
+    --nw-card-width: 86vw;
+    --nw-gap: 16px;
+    padding: 40px 0 48px;
+  }
+
+  .nw-card {
+    height: auto;
+    min-height: 310px;
+    grid-template-columns: 1fr;
+    grid-template-rows: 140px 1fr;
+  }
+
+  .nw-card.is-peek {
+    transform: scale(0.94);
+  }
+
+  .nw-card-content {
+    padding: 22px;
+    gap: 20px;
+  }
+
+  .nw-card-content h3 {
+    font-size: 19px;
+  }
+
+  .nw-card-content p {
+    font-size: 14px;
+  }
+}

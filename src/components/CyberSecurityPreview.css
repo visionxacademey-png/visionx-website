@@ -1,0 +1,381 @@
+/* CYBERSECURITY PREVIEW (Infosys "AI In Action" Deep Black Editorial Section) */
+.cyber-preview {
+  padding: 88px 0 96px;
+  background: #000000;
+  color: #ffffff;
+  overflow: hidden;
+}
+
+.cyber-header {
+  text-align: center;
+  max-width: 780px;
+  margin: 0 auto 22px;
+}
+
+.cyber-title {
+  font-size: clamp(30px, 3.6vw, 42px);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+  margin: 0 0 14px;
+}
+
+.cyber-subtitle {
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: #cbd5e1;
+  max-width: 740px;
+  margin: 0 auto 24px;
+}
+
+.cyber-header-actions {
+  display: flex;
+  justify-content: center;
+}
+
+.cyber-view-all-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 22px;
+  font-size: 13.5px;
+  font-weight: 500;
+  border-radius: 8px;
+  border: none;
+  background: #ffffff;
+  color: #0f172a;
+  cursor: pointer;
+  transition: background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.cyber-view-all-btn:hover {
+  background: #e2e8f0;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(255, 255, 255, 0.14);
+}
+
+.cyber-carousel-controls {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.cyber-circle-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+  font-size: 19px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.cyber-circle-btn:hover {
+  background: #ffffff;
+  color: #000000;
+  border-color: #ffffff;
+  transform: scale(1.08);
+}
+
+/* Full-bleed-right peeking Swiper shell */
+.cyber-swiper-shell {
+  padding-left: max(4%, calc((100vw - 1420px) / 2 + 4%));
+}
+
+.cyber-swiper {
+  padding: 6px 0 18px;
+  cursor: grab;
+  overflow: visible;
+}
+
+.cyber-swiper .swiper-wrapper {
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cyber-swiper:active {
+  cursor: grabbing;
+}
+
+.cyber-slide {
+  height: auto;
+}
+
+@keyframes vxCsDeckIn {
+  0% {
+    opacity: 0;
+    transform: perspective(950px) rotateX(6deg) translate3d(0, 28px, 0) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(950px) rotateX(0deg) translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.cyber-preview[data-vx-deck="pending"] .cyber-preview-card {
+  opacity: 0;
+}
+
+.cyber-preview[data-vx-deck="visible"] .cyber-preview-card {
+  animation: vxCsDeckIn 0.76s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.cyber-preview[data-vx-deck="visible"] .cyber-slide:nth-child(2) .cyber-preview-card {
+  animation-delay: 85ms;
+}
+
+.cyber-preview[data-vx-deck="visible"] .cyber-slide:nth-child(3) .cyber-preview-card {
+  animation-delay: 170ms;
+}
+
+.cyber-preview[data-vx-deck="visible"] .cyber-slide:nth-child(4) .cyber-preview-card {
+  animation-delay: 255ms;
+}
+
+/* CARD WITH OVERLAPPING WHITE INSET BOX (matching AI In Action) */
+.cyber-preview-card {
+  display: flex;
+  flex-direction: column;
+  background: transparent;
+}
+
+.cyber-card-visual {
+  width: 100%;
+  height: 290px;
+  border-radius: 14px;
+  position: relative;
+  overflow: hidden;
+}
+
+.cyber-card-visual img {
+  transition: transform 0.78s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cyber-preview-card:hover .cyber-card-visual img {
+  transform: scale3d(1.06, 1.06, 1);
+}
+
+.cyber-card-visual::before,
+.cyber-card-visual::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+
+/* Art 0: Glossy 3D Cobalt Spheres & Ribbons */
+.cyber-art-0 {
+  background: radial-gradient(circle at 70% 62%, #93c5fd 0%, transparent 45%),
+    radial-gradient(circle at 25% 28%, #60a5fa 0%, transparent 42%),
+    linear-gradient(135deg, #1e3a8a 0%, #25489c 55%, #172554 100%);
+}
+.cyber-art-0::before {
+  width: 120px;
+  height: 120px;
+  right: 14%;
+  bottom: 22%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 32%, #e0f2fe 0%, #60a5fa 45%, #1e3a8a 90%);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+}
+.cyber-art-0::after {
+  width: 58px;
+  height: 58px;
+  left: 28%;
+  top: 16%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #f0f9ff 0%, #93c5fd 55%, #1d4ed8 100%);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.22);
+}
+
+/* Art 1: Cool Light-Gray Canvas with Iridescent Sculpted Core */
+.cyber-art-1 {
+  background: radial-gradient(circle at 52% 48%, #f97316 0%, transparent 32%),
+    radial-gradient(circle at 46% 46%, #818cf8 0%, transparent 48%),
+    linear-gradient(135deg, #e5e7eb 0%, #d1d5db 55%, #e2e8f0 100%);
+}
+.cyber-art-1::before {
+  width: 170px;
+  height: 170px;
+  left: 50%;
+  top: 46%;
+  transform: translate(-50%, -50%);
+  border-radius: 46% 54% 58% 42%;
+  border: 18px solid rgba(99, 102, 241, 0.42);
+  box-shadow: inset 0 0 32px rgba(249, 115, 22, 0.55),
+    0 18px 36px rgba(15, 23, 42, 0.14);
+}
+.cyber-art-1::after {
+  width: 90px;
+  height: 90px;
+  left: 50%;
+  top: 46%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 40%, #fed7aa 0%, #ef4444 45%, #6366f1 95%);
+  opacity: 0.78;
+}
+
+/* Art 2: Deep Neon Blue & Violet Concentric Curves */
+.cyber-art-2 {
+  background: radial-gradient(circle at 60% 45%, #a855f7 0%, transparent 45%),
+    radial-gradient(circle at 30% 60%, #2563eb 0%, transparent 55%),
+    linear-gradient(135deg, #030712 0%, #0f172a 55%, #1e1b4b 100%);
+}
+.cyber-art-2::before {
+  width: 220px;
+  height: 220px;
+  left: 16%;
+  top: -12%;
+  border-radius: 50%;
+  border: 24px solid rgba(59, 130, 246, 0.55);
+  box-shadow: inset 0 0 32px rgba(168, 85, 247, 0.6);
+}
+.cyber-art-2::after {
+  width: 140px;
+  height: 140px;
+  left: 34%;
+  top: 8%;
+  border-radius: 50%;
+  border: 16px solid rgba(56, 189, 248, 0.5);
+}
+
+/* Art 3: Cyan & Deep Sapphire Encryption Waves */
+.cyber-art-3 {
+  background: radial-gradient(circle at 72% 32%, #22d3ee 0%, transparent 45%),
+    radial-gradient(circle at 25% 75%, #1d4ed8 0%, transparent 55%),
+    linear-gradient(135deg, #020617 0%, #0c1938 60%, #172554 100%);
+}
+.cyber-art-3::before {
+  width: 230px;
+  height: 130px;
+  left: 12%;
+  top: 26%;
+  border-radius: 50%;
+  background: linear-gradient(120deg, rgba(34, 211, 238, 0.45), rgba(37, 99, 235, 0.25));
+  transform: rotate(-18deg);
+}
+
+/* Art 4: Midnight Violet & Electric Blue Orbit */
+.cyber-art-4 {
+  background: radial-gradient(circle at 38% 35%, #c084fc 0%, transparent 44%),
+    radial-gradient(circle at 78% 68%, #3b82f6 0%, transparent 52%),
+    linear-gradient(135deg, #090d16 0%, #1e1b4b 60%, #0f172a 100%);
+}
+.cyber-art-4::before {
+  width: 185px;
+  height: 185px;
+  left: 24%;
+  top: 12%;
+  border-radius: 50%;
+  border: 18px solid rgba(168, 85, 247, 0.35);
+}
+
+/* OVERLAPPING FLOATING WHITE CARD */
+.cyber-card-body {
+  position: relative;
+  z-index: 2;
+  margin: -56px 14px 0;
+  padding: 24px 24px 24px;
+  min-height: 205px;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #0f172a;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.32);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cyber-preview-card:hover .cyber-card-body {
+  transform: translateY(-4px);
+  box-shadow: 0 22px 48px rgba(37, 99, 235, 0.28);
+}
+
+.cyber-tech-pill {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #ffffff;
+  background: #1f2a6c;
+  padding: 5px 12px;
+  border-radius: 6px;
+  margin-bottom: 14px;
+}
+
+.cyber-preview-card h3 {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: #111827;
+  margin: 0 0 8px;
+}
+
+.cyber-preview-card .desc {
+  font-size: 14px;
+  color: #475569;
+  line-height: 1.58;
+  margin: 0 0 18px;
+}
+
+.cyber-card-footer {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.cyber-details-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #172554;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+  transition: color 0.2s ease;
+}
+
+.cyber-details-link:hover {
+  color: #0d47a1;
+}
+
+.cyber-details-arrow {
+  display: inline-block;
+  font-size: 13px;
+  text-decoration: none;
+  transition: transform 0.2s ease;
+}
+
+.cyber-details-link:hover .cyber-details-arrow {
+  transform: translate(2px, -2px);
+}
+
+@media (max-width: 768px) {
+  .cyber-preview {
+    padding: 48px 0 72px;
+  }
+
+  .cyber-swiper-shell {
+    padding-left: 4%;
+  }
+
+  .cyber-card-visual {
+    height: 235px;
+  }
+
+  .cyber-card-body {
+    margin: -48px 12px 0;
+    min-height: 190px;
+  }
+
+  .cyber-carousel-controls {
+    justify-content: center;
+  }
+}

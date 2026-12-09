@@ -1,0 +1,406 @@
+@import "swiper/css";
+@import "swiper/css/navigation";
+@import "swiper/css/pagination";
+
+:root {
+  --bg-light: #ffffff;
+  --bg-soft: #f4f6fa;
+  --bg-lavender: #eaeff7;
+  --bg-dark: #0d0f14;
+  --bg-dark-elevated: #151923;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --text-light: #ffffff;
+  --text-light-muted: #94a3b8;
+  --brand-blue: #0d47a1;
+  --brand-accent: #2563eb;
+  --pill-bg-indigo: #eef2ff;
+  --pill-text-indigo: #1e40af;
+  --border-light: rgba(15, 23, 42, 0.08);
+  --border-dark: rgba(255, 255, 255, 0.12);
+  --radius-card: 16px;
+  --radius-lg: 20px;
+  --radius-pill: 9999px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  color: var(--text-primary);
+  background: var(--bg-light);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+}
+
+/* Shared Editorial Primitives (Infosys-inspired layout system) */
+.vx-container {
+  max-width: 1420px;
+  margin: 0 auto;
+  padding: 0 4%;
+}
+
+.vx-section-header {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 48px;
+}
+
+.vx-section-title {
+  margin: 0 0 18px;
+  font-size: clamp(28px, 3.6vw, 44px);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+
+.vx-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 22px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  font-weight: 500;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease,
+    border-color 0.22s ease;
+}
+
+.vx-cta-btn-dark {
+  background: #14161d;
+  color: #ffffff;
+}
+
+.vx-cta-btn-dark:hover {
+  background: #0d47a1;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(13, 71, 161, 0.22);
+}
+
+.vx-cta-btn-light {
+  background: #ffffff;
+  color: #0f172a;
+}
+
+.vx-cta-btn-light:hover {
+  background: #e2e8f0;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+}
+
+.vx-details-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 18px;
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(13, 71, 161, 0.25);
+  color: var(--brand-blue);
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.vx-details-link:hover {
+  background: var(--brand-blue);
+  border-color: var(--brand-blue);
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(13, 71, 161, 0.18);
+}
+
+/* =========================================================
+   VISIONX SHARED KINETIC KEYFRAMES & INTERACTIVE MICRO-MOTION
+   ========================================================= */
+
+@keyframes vxHeroRise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0) scale(0.988);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes vxOrbitSpinA {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg) scale(1);
+  }
+  50% {
+    transform: translate(-50%, -50%) rotate(180deg) scale(1.035);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(360deg) scale(1);
+  }
+}
+
+@keyframes vxOrbitSpinB {
+  0% {
+    transform: translate(-50%, -50%) rotate(360deg) scale(1.02);
+  }
+  50% {
+    transform: translate(-50%, -50%) rotate(180deg) scale(0.98);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(0deg) scale(1.02);
+  }
+}
+
+@keyframes vxGlowDrift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.88;
+  }
+  50% {
+    transform: translate3d(-1.5%, 1.5%, 0) scale(1.05);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(1.5%, -1%, 0) scale(1.02);
+    opacity: 0.92;
+  }
+}
+
+@keyframes vxSheenSweep {
+  from {
+    transform: translateX(-140%) skewX(-22deg);
+  }
+  to {
+    transform: translateX(240%) skewX(-22deg);
+  }
+}
+
+.vx-cta-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.vx-cta-btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 100%
+  );
+  transform: translateX(-140%) skewX(-22deg);
+  pointer-events: none;
+}
+
+.vx-cta-btn:hover::after {
+  animation: vxSheenSweep 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Abstract Card Art Banners (Pure CSS layered gradients matching editorial cards) */
+.vx-card-visual {
+  height: 168px;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+}
+
+.vx-card-visual::before,
+.vx-card-visual::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(2px);
+}
+
+.vx-visual-0 {
+  background: radial-gradient(circle at 18% 35%, #ff7a59 0%, transparent 48%),
+    radial-gradient(circle at 75% 30%, #38bdf8 0%, transparent 52%),
+    linear-gradient(135deg, #e0f2fe 0%, #fce7f3 50%, #ede9fe 100%);
+}
+.vx-visual-0::before {
+  width: 190px;
+  height: 190px;
+  right: -30px;
+  bottom: -70px;
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.35), rgba(56, 189, 248, 0.15));
+}
+
+.vx-visual-1 {
+  background: radial-gradient(circle at 30% 60%, #818cf8 0%, transparent 55%),
+    radial-gradient(circle at 80% 25%, #c084fc 0%, transparent 50%),
+    linear-gradient(135deg, #eef2ff 0%, #e0e7ff 55%, #f5f3ff 100%);
+}
+.vx-visual-1::before {
+  width: 220px;
+  height: 120px;
+  left: -30px;
+  top: 30px;
+  background: linear-gradient(90deg, rgba(99, 102, 241, 0.28), rgba(168, 85, 247, 0.18));
+  transform: rotate(-14deg);
+}
+
+.vx-visual-2 {
+  background: radial-gradient(circle at 70% 65%, #3b82f6 0%, transparent 50%),
+    radial-gradient(circle at 20% 20%, #93c5fd 0%, transparent 45%),
+    linear-gradient(135deg, #f1f5f9 0%, #dbeafe 60%, #e2e8f0 100%);
+}
+.vx-visual-2::before {
+  width: 170px;
+  height: 170px;
+  left: 20%;
+  top: -50px;
+  border: 18px solid rgba(30, 64, 175, 0.12);
+}
+
+.vx-visual-3 {
+  background: radial-gradient(circle at 25% 40%, #06b6d4 0%, transparent 50%),
+    radial-gradient(circle at 80% 70%, #6366f1 0%, transparent 50%),
+    linear-gradient(135deg, #ecfeff 0%, #e0f2fe 55%, #eef2ff 100%);
+}
+.vx-visual-3::before {
+  width: 150px;
+  height: 150px;
+  right: 14px;
+  top: 12px;
+  background: radial-gradient(circle, rgba(14, 165, 233, 0.3), transparent 70%);
+}
+
+.vx-visual-4 {
+  background: radial-gradient(circle at 60% 30%, #2563eb 0%, transparent 52%),
+    radial-gradient(circle at 20% 75%, #f472b6 0%, transparent 48%),
+    linear-gradient(135deg, #eff6ff 0%, #dbeafe 50%, #fae8ff 100%);
+}
+.vx-visual-4::before {
+  width: 210px;
+  height: 210px;
+  left: -40px;
+  bottom: -90px;
+  border: 22px solid rgba(37, 99, 235, 0.14);
+}
+
+/* Dark / Cyber Visual Variants (for AI-in-Action style dark section cards) */
+.vx-cyber-visual-0 {
+  background: radial-gradient(circle at 30% 45%, #60a5fa 0%, transparent 52%),
+    radial-gradient(circle at 80% 35%, #818cf8 0%, transparent 48%),
+    linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #312e81 100%);
+}
+.vx-cyber-visual-0::before {
+  width: 110px;
+  height: 110px;
+  right: 28px;
+  top: 22px;
+  background: radial-gradient(circle at 35% 35%, #bfdbfe, #1d4ed8 70%);
+  opacity: 0.75;
+}
+
+.vx-cyber-visual-1 {
+  background: radial-gradient(circle at 50% 50%, #f59e0b 0%, transparent 40%),
+    radial-gradient(circle at 75% 40%, #38bdf8 0%, transparent 50%),
+    linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 45%, #e0e7ff 100%);
+}
+.vx-cyber-visual-1::before {
+  width: 118px;
+  height: 118px;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border: 14px solid rgba(59, 130, 246, 0.35);
+}
+
+.vx-cyber-visual-2 {
+  background: radial-gradient(circle at 35% 50%, #38bdf8 0%, transparent 50%),
+    radial-gradient(circle at 75% 60%, #6366f1 0%, transparent 50%),
+    linear-gradient(135deg, #020617 0%, #0f172a 50%, #1e1b4b 100%);
+}
+.vx-cyber-visual-2::before {
+  width: 160px;
+  height: 160px;
+  left: 15%;
+  top: -30px;
+  border: 20px solid rgba(56, 189, 248, 0.25);
+}
+
+.vx-cyber-visual-3 {
+  background: radial-gradient(circle at 70% 30%, #22d3ee 0%, transparent 45%),
+    radial-gradient(circle at 25% 75%, #2563eb 0%, transparent 55%),
+    linear-gradient(135deg, #090d16 0%, #172554 100%);
+}
+.vx-cyber-visual-3::before {
+  width: 130px;
+  height: 130px;
+  right: 20px;
+  bottom: -30px;
+  background: linear-gradient(135deg, rgba(34, 211, 238, 0.4), transparent);
+}
+
+.vx-cyber-visual-4 {
+  background: radial-gradient(circle at 40% 35%, #a855f7 0%, transparent 45%),
+    radial-gradient(circle at 80% 70%, #3b82f6 0%, transparent 55%),
+    linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #1e1b4b 100%);
+}
+.vx-cyber-visual-4::before {
+  width: 140px;
+  height: 140px;
+  left: 24px;
+  top: 10px;
+  border: 16px solid rgba(168, 85, 247, 0.22);
+}
+
+/* Inner Page Shared Dark Editorial Hero */
+.vx-page-hero {
+  background: radial-gradient(circle at 50% 0%, #192a56 0%, #0d0f14 72%);
+  color: #ffffff;
+  padding: 132px 5% 68px;
+  text-align: center;
+  border-bottom: 1px solid var(--border-dark);
+}
+
+.vx-page-hero-inner {
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.vx-page-hero h1,
+.vx-page-hero h2 {
+  margin: 0 0 14px;
+  font-size: clamp(32px, 4.2vw, 48px);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+}
+
+.vx-page-hero p {
+  margin: 0;
+  font-size: 16px;
+  color: #cbd5e1;
+  line-height: 1.6;
+}

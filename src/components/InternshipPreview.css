@@ -1,164 +1,341 @@
+/* BEST WORKS (Infosys "Research, Announcements & Thought Leadership" Asymmetric Bento Grid) */
 .internship-preview {
-  padding: 71px 6%;
-  background: #f8fafc;
+  padding: 88px 0 96px;
+  background: #e8edf7;
 }
 
 .internship-header {
-  margin-bottom: 60px;
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 48px;
 }
 
 .internship-header h2 {
-  font-size: 34px;
-  font-weight: 600;
-  color: #111;
-}
-
-/* Grid */
-.internship-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 40px;
-}
-
-/* Card */
-.internship-card {
-  position: relative;
-  padding: 40px 30px;
-  border-radius: 22px;
-  background: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba(0, 0, 0, 0.05);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.06);
-  transition: all 0.4s ease;
-  display: flex;
-  flex-direction: column;
-  min-height: 320px;
-}
-
-.internship-card:hover {
-  transform: translateY(-10px);
-  box-shadow: 0 30px 70px rgba(13, 71, 161, 0.15);
-}
-
-/* Large faint number */
-.card-number {
-  position: absolute;
-  top: 20px;
-  right: 25px;
-  font-size: 60px;
-  font-weight: 700;
-  color: rgba(13, 71, 161, 0.07);
-}
-
-/* Title */
-.internship-card h3 {
-  font-size: 20px;
-  font-weight: 600;
-  margin-bottom: 15px;
-  color: #111;
-}
-
-/* Description */
-.desc {
-  font-size: 14px;
-  color: #555;
-  line-height: 1.6;
-  margin-bottom: 20px;
-  flex-grow: 1;
-}
-
-/* Tech badges */
-.tech-badges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 25px;
-}
-
-.badge {
-  background: #e3f2fd;
-  color: #0d47a1;
-  padding: 6px 12px;
-  font-size: 12px;
-  border-radius: 20px;
+  font-size: clamp(30px, 3.6vw, 42px);
   font-weight: 500;
+  letter-spacing: -0.025em;
+  color: #172554;
+  margin: 0 0 12px;
 }
 
-/* Footer */
-.card-footer {
-  display: flex;
-  justify-content: flex-end;
+.internship-subtitle {
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: #334155;
+  max-width: 560px;
+  margin: 0 auto 22px;
 }
 
-.details-btn {
-  padding: 10px 22px;
-  font-size: 13px;
-  font-weight: 500;
-  border-radius: 30px;
-  border: 1px solid #0d47a1;
-  background: transparent;
-  color: #0d47a1;
-  cursor: pointer;
-  transition: all 0.3s ease;
-}
-
-.details-btn:hover {
-  background: #0d47a1;
-  color: #ffffff;
-}
-
-/* Header layout */
-.internship-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 60px;
-}
-
-/* View More Button */
 .view-more-btn {
-  padding: 10px 24px;
-  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 22px;
+  font-size: 13.5px;
   font-weight: 500;
-  border-radius: 30px;
-  border: 1px solid #0d47a1;
-  background: transparent;
-  color: #0d47a1;
+  border-radius: 8px;
+  border: none;
+  background: #14161d;
+  color: #ffffff;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .view-more-btn:hover {
   background: #0d47a1;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(13, 71, 161, 0.22);
+}
+
+/* Bento Stack */
+.bw-bento {
+  max-width: 1260px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.bw-row {
+  display: grid;
+  gap: 20px;
+}
+
+.bw-row-1 {
+  grid-template-columns: 1.18fr 1fr;
+}
+
+.bw-row-2 {
+  grid-template-columns: 0.82fr 1.18fr;
+}
+
+/* Base Card */
+.bw-card {
+  background: #ffffff;
+  border-radius: 10px;
+  border: 1px solid rgba(15, 23, 42, 0.05);
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.05);
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.bw-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 22px 48px rgba(23, 37, 84, 0.14);
+}
+
+.bw-art {
+  position: relative;
+  overflow: hidden;
+}
+
+.bw-card:hover .bw-art img {
+  transform: scale3d(1.06, 1.06, 1) !important;
+}
+
+/* Card Orientations */
+.bw-card-split {
+  display: grid;
+  grid-template-columns: 35% 65%;
+  min-height: 360px;
+}
+
+.bw-card-vertical {
+  display: flex;
+  flex-direction: column;
+  min-height: 360px;
+}
+
+.bw-card-vertical .bw-art {
+  height: 195px;
+  width: 100%;
+  flex-shrink: 0;
+}
+
+/* Bottom Full-Width Combined Card */
+.bw-bottom-strip {
+  display: grid;
+  grid-template-columns: 1.12fr 1fr;
+  min-height: 178px;
+}
+
+.bw-strip-left {
+  display: grid;
+  grid-template-columns: 190px 1fr;
+}
+
+.bw-strip-right {
+  border-left: 1px solid #e2e8f0;
+  display: flex;
+}
+
+/* Card Content */
+.bw-body {
+  padding: 28px 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex-grow: 1;
+}
+
+.bw-pill {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 500;
   color: #ffffff;
+  background: #1f2366;
+  padding: 4px 10px;
+  border-radius: 4px;
+  margin-bottom: 14px;
+}
+
+.bw-body h3 {
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+  color: #172554;
+  margin: 0 0 12px;
+}
+
+.bw-desc {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: #475569;
+  margin: 0 0 18px;
+}
+
+.bw-footer {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.bw-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #172554;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+  transition: color 0.2s ease;
+}
+
+.bw-link:hover {
+  color: #0d47a1;
+}
+
+.bw-arrow {
+  display: inline-block;
+  font-size: 12px;
+  text-decoration: none;
+  transition: transform 0.2s ease;
+}
+
+.bw-link:hover .bw-arrow {
+  transform: translate(2px, -2px);
+}
+
+/* Card Artworks */
+.bw-art {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+}
+
+.bw-art::before,
+.bw-art::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+
+/* Art 0: Emerald & Royal Blue Architectural Ribs (Summit card style) */
+.bw-art-0 {
+  background: radial-gradient(circle at 22% 72%, #22c55e 0%, transparent 45%),
+    radial-gradient(circle at 80% 30%, #2563eb 0%, transparent 52%),
+    linear-gradient(135deg, #020617 0%, #064e3b 48%, #1e3a8a 100%);
+}
+.bw-art-0::before {
+  width: 180%;
+  height: 180%;
+  left: -35%;
+  top: -20%;
+  background: repeating-linear-gradient(
+    -24deg,
+    rgba(34, 197, 94, 0.35) 0px,
+    rgba(34, 197, 94, 0.35) 14px,
+    transparent 14px,
+    transparent 34px
+  );
+  transform: rotate(8deg);
+}
+
+/* Art 1: Deep Ocean Steel-Blue Ribbon Wave (Agentic Commerce card style) */
+.bw-art-1 {
+  background: radial-gradient(circle at 30% 40%, #93c5fd 0%, transparent 45%),
+    radial-gradient(circle at 75% 65%, #fbbf24 0%, transparent 32%),
+    linear-gradient(135deg, #0f172a 0%, #1e3a8a 58%, #1e40af 100%);
+}
+.bw-art-1::before {
+  width: 260px;
+  height: 130px;
+  left: 10%;
+  top: 22%;
+  border-radius: 50%;
+  border: 18px solid rgba(191, 219, 254, 0.45);
+  box-shadow: 0 0 28px rgba(251, 191, 36, 0.3);
+  transform: rotate(-18deg);
+}
+
+/* Art 2: Sleek Crimson & Obsidian Cyber Highlight (Formula E card style) */
+.bw-art-2 {
+  background: radial-gradient(circle at 72% 28%, #facc15 0%, transparent 30%),
+    radial-gradient(circle at 50% 60%, #dc2626 0%, transparent 52%),
+    linear-gradient(135deg, #050507 0%, #450a0a 55%, #09090b 100%);
+}
+.bw-art-2::before {
+  width: 240px;
+  height: 120px;
+  right: -30px;
+  top: 28px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(220, 38, 38, 0.65), rgba(250, 204, 21, 0.45));
+  transform: rotate(-14deg);
+}
+
+/* Art 3: Warm Coral / Gold / Violet Swirling Ribbons (SAP Journal card style) */
+.bw-art-3 {
+  background: radial-gradient(circle at 25% 25%, #2dd4bf 0%, transparent 46%),
+    radial-gradient(circle at 75% 75%, #ec4899 0%, transparent 50%),
+    linear-gradient(135deg, #4f46e5 0%, #f97316 55%, #facc15 100%);
+}
+.bw-art-3::before {
+  width: 220px;
+  height: 220px;
+  left: -40px;
+  bottom: -40px;
+  border-radius: 50%;
+  border: 26px solid rgba(251, 191, 36, 0.45);
+  box-shadow: inset 0 0 28px rgba(236, 72, 153, 0.45);
+}
+
+/* Art 4: Luminous Blue Circuit / Cloud Core (Annual Report card style) */
+.bw-art-4 {
+  background: radial-gradient(circle at 50% 50%, #38bdf8 0%, transparent 55%),
+    linear-gradient(135deg, #020617 0%, #0f172a 50%, #1d4ed8 100%);
+}
+.bw-art-4::before {
+  width: 84px;
+  height: 84px;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) rotate(-12deg);
+  border-radius: 12px;
+  border: 3px solid rgba(125, 211, 252, 0.7);
+  background: rgba(14, 165, 233, 0.25);
+  box-shadow: 0 0 26px rgba(56, 189, 248, 0.55);
 }
 
 /* Tablet */
-@media (max-width: 992px) {
-  .internship-grid {
-    grid-template-columns: repeat(2, 1fr);
+@media (max-width: 1024px) {
+  .bw-row-1,
+  .bw-row-2,
+  .bw-bottom-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .bw-strip-right {
+    border-left: none;
+    border-top: 1px solid #e2e8f0;
   }
 }
 
 /* Mobile */
 @media (max-width: 768px) {
-  .internship-grid {
+  .internship-preview {
+    padding: 64px 0 72px;
+  }
+
+  .bw-card-split,
+  .bw-strip-left {
     grid-template-columns: 1fr;
   }
 
-  .internship-header h2 {
-    font-size: 24px;
-  }
-  .internship-header {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 15px;
+  .bw-card-split .bw-art,
+  .bw-strip-left .bw-art {
+    height: 180px;
   }
 
-  .view-more-btn {
-    font-size: 13px;
-    padding: 8px 18px;
+  .bw-card-split,
+  .bw-card-vertical {
+    min-height: auto;
   }
-  
-  
+
+  .bw-body {
+    padding: 24px 22px;
+  }
 }

@@ -1,101 +1,60 @@
-import React from "react";
-import { Swiper, SwiperSlide } from "swiper/react";
-import { Navigation, Pagination, Autoplay } from "swiper/modules";
-import { useNavigate } from "react-router-dom";
-import "swiper/css";
-import "swiper/css/navigation";
-import "swiper/css/pagination";
+"use client";
 
+import React from "react";
+import Image from "next/image";
 import "./WorkshopPreview.css";
+import teamWorkImg from "../assets/real/team-work.jpg";
 
 function WorkshopPreview() {
-    const navigate = useNavigate();
-    const workshops = [
-        {
-            title: "Advanced React",
-            platform: "React • Hooks • three.js",
-            desc: "Deep dive into advanced 3D patterns and optimization."
-        },
-        {
-            title: "Spring Boot Bootcamp",
-            platform: "Java • Spring Boot • REST",
-            desc: "Enterprise backend systems with Spring Boot."
-        },
-        {
-            title: "Ethical Hacking",
-            platform: "Kali Linux • VAPT",
-            desc: "Penetration testing and vulnerability scanning."
-        },
-        {
-            title: "AI & Machine Learning",
-            platform: "Python • ML • TensorFlow",
-            desc: "Building intelligent AI systems."
-        },
-        {
-            title: "Cloud Deployment",
-            platform: "AWS • Docker • CI/CD",
-            desc: "Scalable apps using cloud infrastructure."
-        },
-        {
-            title: "UI/UX Masterclass",
-            platform: "Figma • UX Research",
-            desc: "Modern user-focused interfaces."
-        }
-    ];
+  return (
+    <section className="workshop-preview">
+      <div className="vx-container">
+        <div className="ws-split">
+          {/* LEFT EDITORIAL COLUMN */}
+          <div className="ws-left">
+            <span className="ws-pill">Careers</span>
+            <h2 className="ws-title">Work With Us</h2>
+            <p className="ws-desc">
+              The next-generation software, cybersecurity, and AI-first partner,
+              we stand at the forefront of digital innovation. Join our team to
+              build scalable, secure solutions that shape the future.
+            </p>
 
-    return (
-        <section className="workshop-preview">
-
-            <div className="workshop-header">
-                <h2>Our Best Services</h2>
-                <button className="view-more-btn" onClick={() => navigate("/workshops")}>View More</button>
+            <div className="ws-actions">
+              <a
+                href="https://wa.me/919074450935"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="ws-cta-btn"
+              >
+                <span>Join Our Team</span>
+                <span aria-hidden="true">↗</span>
+              </a>
             </div>
+          </div>
 
-            <Swiper
-                modules={[Navigation, Pagination, Autoplay]}
-                spaceBetween={30}
-                slidesPerView={3}
-                loop={true}
-                navigation={true}
-                pagination={{ clickable: true }}
-                autoplay={{
-                    delay: 3000,
-                    disableOnInteraction: false
-                }}
-                breakpoints={{
-                    0: {
-                        slidesPerView: 1
-                    },
-                    768: {
-                        slidesPerView: 2
-                    },
-                    1024: {
-                        slidesPerView: 3
-                    }
-                }}
-            >
-                {workshops.map((item, i) => (
-                    <SwiperSlide key={i}>
-                        <div className="workshop-card">
-                            <h3>{item.title}</h3>
-                            <p className="platform">{item.platform}</p>
-                            <p className="desc">{item.desc}</p>
-                           <a
-                            href="https://wa.me/919074450935"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            text-decoration="none"
-                            className="details-btn"
-                        >
-                            More Details
-                        </a>
-                        </div>
-                    </SwiperSlide>
-                ))}
-            </Swiper>
-
-        </section>
-    );
+          {/* RIGHT ROUNDED FEATURE PHOTO */}
+          <div className="ws-right">
+            <div className="ws-visual-card">
+              <Image
+                src={teamWorkImg}
+                alt="VisionX engineering team collaborating"
+                fill
+                sizes="(max-width: 960px) 92vw, 48vw"
+                style={{ objectFit: "cover" }}
+              />
+              <div className="ws-visual-overlay" />
+              <div className="ws-work-badge-row">
+                <span className="ws-work-tag">Software Engineering</span>
+                <span className="ws-work-tag">Cybersecurity</span>
+                <span className="ws-work-tag">AI &amp; Cloud</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
 }
 
 export default WorkshopPreview;
