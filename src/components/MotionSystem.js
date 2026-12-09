@@ -148,9 +148,7 @@ export default function MotionSystem() {
     pendingReveals.clear();
     pendingDecks.clear();
 
-    const statTimers = [];
     let mainObserver = null;
-    let counterObserver = null;
 
     const setupTimeout = window.setTimeout(() => {
       document.querySelectorAll(SPOTLIGHT_SELECTOR).forEach((el) => {
@@ -239,59 +237,11 @@ export default function MotionSystem() {
 
       pendingReveals.forEach((el) => mainObserver.observe(el));
       pendingDecks.forEach((sec) => mainObserver.observe(sec));
-
-      // Smooth ease-out stat counters on About page
-      const statHeadings = document.querySelectorAll(".about-stat-body h3");
-      counterObserver = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
-            const heading = entry.target;
-            if (heading.dataset.vxCounted === "true") return;
-            heading.dataset.vxCounted = "true";
-
-            const original =
-              heading.dataset.vxOrig || heading.textContent.trim();
-            heading.dataset.vxOrig = original;
-            const match = original.match(/^(\d+)(.*)$/);
-            if (!match) return;
-
-            const targetNum = parseInt(match[1], 10);
-            const suffix = match[2] || "";
-            const duration = 1000;
-            const startTime = performance.now();
-
-            const tick = (now) => {
-              const t = Math.min(1, (now - startTime) / duration);
-              const eased = 1 - Math.pow(1 - t, 4);
-              heading.textContent = `${Math.round(targetNum * eased)}${suffix}`;
-              if (t < 1) {
-                statTimers.push(window.requestAnimationFrame(tick));
-              } else {
-                heading.textContent = original;
-              }
-            };
-
-            statTimers.push(window.requestAnimationFrame(tick));
-            counterObserver?.unobserve(heading);
-          });
-        },
-        { threshold: 0.3 }
-      );
-
-      statHeadings.forEach((h) => {
-        if (!h.dataset.vxOrig) {
-          h.dataset.vxOrig = h.textContent.trim();
-        }
-        counterObserver.observe(h);
-      });
     }, 24);
 
     return () => {
       window.clearTimeout(setupTimeout);
       mainObserver?.disconnect();
-      counterObserver?.disconnect();
-      statTimers.forEach((id) => window.cancelAnimationFrame(id));
       pendingReveals.clear();
       pendingDecks.clear();
     };

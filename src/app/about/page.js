@@ -17,44 +17,88 @@ function AboutPage() {
   const [clients, setClients] = useState(0);
 
   useEffect(() => {
+    const checkInView = () => {
+      if (!sectionRef.current) return false;
+      const rect = sectionRef.current.getBoundingClientRect();
+      return rect.top <= window.innerHeight * 0.92 && rect.bottom >= 0;
+    };
+
+    if (checkInView()) {
+      const id = window.requestAnimationFrame(() => setStartCount(true));
+      return () => window.cancelAnimationFrame(id);
+    }
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
           setStartCount(true);
+          observer.disconnect();
         }
       },
-      { threshold: 0.25 }
+      { threshold: 0.05, rootMargin: "0px 0px -24px 0px" }
     );
 
     if (sectionRef.current) {
       observer.observe(sectionRef.current);
     }
 
-    return () => observer.disconnect();
+    const onScroll = () => {
+      if (checkInView()) {
+        setStartCount(true);
+        window.removeEventListener("scroll", onScroll);
+        observer.disconnect();
+      }
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", onScroll);
+    };
   }, []);
 
   useEffect(() => {
     if (!startCount) return;
 
-    let y = 0;
-    let p = 0;
-    let c = 0;
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
 
-    const interval = setInterval(() => {
-      if (y < 15) y++;
-      if (p < 2000) p += 50;
-      if (c < 300) c += 5;
+    if (prefersReduced) {
+      const id = window.requestAnimationFrame(() => {
+        setYears(3);
+        setProjects(2000);
+        setClients(260);
+      });
+      return () => window.cancelAnimationFrame(id);
+    }
 
-      setYears(y);
-      setProjects(p);
-      setClients(c);
+    const duration = 1450;
+    const startTime = performance.now();
+    let rafId = null;
 
-      if (y >= 3 && p >= 2000 && c >= 300) {
-        clearInterval(interval);
+    const tick = (now) => {
+      const progress = Math.min(1, (now - startTime) / duration);
+      const eased = 1 - Math.pow(1 - progress, 4);
+
+      setYears(Math.round(3 * eased));
+      setProjects(Math.round(2000 * eased));
+      setClients(Math.round(260 * eased));
+
+      if (progress < 1) {
+        rafId = window.requestAnimationFrame(tick);
+      } else {
+        setYears(3);
+        setProjects(2000);
+        setClients(260);
       }
-    }, 30);
+    };
 
-    return () => clearInterval(interval);
+    rafId = window.requestAnimationFrame(tick);
+
+    return () => {
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+    };
   }, [startCount]);
 
   return (
