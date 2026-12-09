@@ -15,7 +15,7 @@
   opacity: 1;
   visibility: visible;
   transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1),
-    opacity 0.28s ease, visibility 0.28s ease, padding 0.32s ease;
+    opacity 0.28s ease, visibility 0s ease, padding 0.32s ease;
   z-index: 1010;
   pointer-events: none;
 }
@@ -30,6 +30,8 @@
   transform: translate3d(0, -120%, 0);
   opacity: 0;
   visibility: hidden;
+  transition: transform 0.36s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.26s ease, visibility 0s linear 0.32s, padding 0.32s ease;
 }
 
 .navbar.nav-hidden .nav-left,

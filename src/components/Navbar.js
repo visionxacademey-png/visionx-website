@@ -37,14 +37,14 @@ function Navbar() {
 
       if (currentY <= 24) {
         setHidden(false);
-      } else if (Math.abs(currentY - lastY) > 8) {
-        if (currentY < lastY) {
-          setHidden(true);
-        } else {
-          setHidden(false);
+        lastY = currentY;
+      } else {
+        const delta = currentY - lastY;
+        if (Math.abs(delta) >= 6) {
+          setHidden(delta > 0);
+          lastY = currentY;
         }
       }
-      lastY = currentY;
 
       const probeY = 38;
       let overDark = false;
