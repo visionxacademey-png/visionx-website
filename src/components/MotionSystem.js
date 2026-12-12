@@ -23,19 +23,19 @@ const REVEAL_CONFIG = [
   },
   {
     selector:
-      ".bw-card, .cyber-card, .internship-card, .about-stat-card, .vm-bento-card",
+      ".bw-card, .cyber-card, .internship-card, .about-stat-card, .vm-bento-card, .stats-box",
     anim: "flip-up",
-    staggerStep: 60,
+    staggerStep: 65,
   },
   {
     selector:
-      ".about-who-card, .svc-dual-card, .contact-info-card, .contact-socials-box, .footer-container > div, .footer-bottom",
+      ".about-who-card, .svc-dual-card, .contact-info-card, .contact-socials-box, .contact-field, .contact-submit-btn, .footer-container > div, .footer-bottom",
     anim: "cascade",
-    staggerStep: 55,
+    staggerStep: 50,
   },
   {
     selector:
-      ".sanctioned-badge, .svc-hero-jump-pills button, .svc-filter-btn, .ws-work-tag",
+      ".sanctioned-badge, .svc-hero-jump-pills button, .svc-filter-btn, .ws-work-tag, .new-works-pager, .software-carousel-controls, .cyber-carousel-controls, .svc-thought-pager, .software-header-actions, .cyber-header-actions, .view-more-btn, .ws-actions, .bw-footer, .cyber-page-card-footer, .card-footer, .svc-dual-link, .svc-show-more, .footer-socials a",
     anim: "pop",
     staggerStep: 35,
   },
@@ -46,9 +46,15 @@ const REVEAL_CONFIG = [
     staggerStep: 45,
   },
   {
-    selector: ".about-rec-slider-wrap",
+    selector: ".about-rec-slider-wrap, .logo-slider",
     anim: "float-in",
     staggerStep: 0,
+  },
+  {
+    selector:
+      ".new-works-eyebrow, .software-title, .software-subtitle, .cyber-title, .cyber-subtitle, .internship-header h2, .internship-subtitle, .ws-pill, .ws-title, .ws-desc, .stats-number, .stats-title, .stats-desc, .bw-pill, .bw-body h3, .bw-desc, .cyber-page-card-content .tech, .cyber-page-card-content h3, .cyber-page-card-content .desc, .works-card-top, .works-card-body h3, .works-card-body .desc, .about-eyebrow, .about-who-body p, .about-stat-body h3, .about-stat-body p, .about-rec-header h2, .about-rec-header p, .vm-pill, .vm-bento-body h3, .vm-bento-body p, .svc-breadcrumb, .svc-overview-text h2, .svc-overview-text p, .svc-dual-body h3, .svc-dual-body p, .svc-research-header h2, .svc-research-header p, .svc-thought-header h2, .svc-thought-header p, .contact-eyebrow, .contact-info-header h2, .contact-info-header p, .contact-info-card h3, .contact-info-card p, .contact-socials-box > span, .contact-form-header h3, .contact-form-header p, .footer-strip-grid > span, .footer-brand h3, .footer-brand p, .footer-mobile-heading, .footer-nav-list li, .footer-item, .footer-bottom p",
+    anim: "text-rise",
+    staggerStep: 45,
   },
 ];
 
@@ -56,10 +62,10 @@ const SECTION_DECK_SELECTOR =
   ".new-works-section, .software-preview, .cyber-preview";
 
 const SPOTLIGHT_SELECTOR =
-  ".bw-card, .cyber-page-card-content, .internship-card, .about-stat-body, .vm-bento-card, .about-who-card, .svc-dual-card, .svc-stack-card, .svc-thought-card, .contact-info-card, .contact-form-card, .sanctioned-badge, .nw-card, .software-card-body, .cyber-card-body, .ws-visual-card";
+  ".bw-card, .cyber-page-card-content, .internship-card, .about-stat-body, .vm-bento-card, .about-who-card, .svc-dual-card, .svc-stack-card, .svc-thought-card, .contact-info-card, .contact-form-card, .sanctioned-badge, .nw-card, .software-card-body, .cyber-card-body, .ws-visual-card, .stats-box";
 
 const TILT_SELECTOR =
-  ".bw-card, .internship-card, .vm-bento-card, .about-who-card, .svc-dual-card, .svc-thought-card, .contact-info-card, .contact-form-card, .ws-visual-card, .svc-mint-visual, .cyber-card, .about-stat-card";
+  ".bw-card, .internship-card, .vm-bento-card, .about-who-card, .svc-dual-card, .svc-thought-card, .contact-info-card, .contact-form-card, .ws-visual-card, .svc-mint-visual, .cyber-card, .about-stat-card, .stats-box";
 
 const ORB_RADIUS = 19;
 const ORB_CIRCUMFERENCE = 2 * Math.PI * ORB_RADIUS;

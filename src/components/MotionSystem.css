@@ -192,6 +192,17 @@
   }
 }
 
+@keyframes vxRevealTextRise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
 /* Pending hidden states */
 [data-vx-anim][data-vx-state="pending"] {
   opacity: 0;
@@ -223,6 +234,56 @@
 
 [data-vx-anim="float-in"][data-vx-state="visible"] {
   animation: vxRevealFloatIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) var(--vx-delay, 0ms) backwards;
+}
+
+[data-vx-anim="text-rise"][data-vx-state="visible"] {
+  animation: vxRevealTextRise 0.68s cubic-bezier(0.16, 1, 0.3, 1) var(--vx-delay, 0ms) backwards;
+}
+
+/* Staggered Text Reveals Inside Carousel Decks & Filtered Cards */
+[data-vx-deck="pending"] .nw-card-content h3,
+[data-vx-deck="pending"] .nw-card-content p,
+[data-vx-deck="pending"] .nw-read-more,
+[data-vx-deck="pending"] .software-card-body h3,
+[data-vx-deck="pending"] .software-card-body .tech,
+[data-vx-deck="pending"] .software-card-body .desc,
+[data-vx-deck="pending"] .software-card-footer,
+[data-vx-deck="pending"] .cyber-tech-pill,
+[data-vx-deck="pending"] .cyber-card-body h3,
+[data-vx-deck="pending"] .cyber-card-body .desc,
+[data-vx-deck="pending"] .cyber-card-footer {
+  opacity: 0;
+}
+
+[data-vx-deck="visible"] .nw-card-content h3,
+[data-vx-deck="visible"] .software-card-body h3,
+[data-vx-deck="visible"] .cyber-tech-pill,
+.svc-stack-card h4,
+.svc-thought-platform {
+  animation: vxRevealTextRise 0.62s cubic-bezier(0.16, 1, 0.3, 1) 120ms backwards;
+}
+
+[data-vx-deck="visible"] .nw-card-content p,
+[data-vx-deck="visible"] .software-card-body .tech,
+[data-vx-deck="visible"] .cyber-card-body h3,
+.svc-stack-desc,
+.svc-thought-body h3 {
+  animation: vxRevealTextRise 0.62s cubic-bezier(0.16, 1, 0.3, 1) 180ms backwards;
+}
+
+[data-vx-deck="visible"] .software-card-body .desc,
+[data-vx-deck="visible"] .cyber-card-body .desc,
+.svc-stack-tags,
+.svc-thought-body p {
+  animation: vxRevealTextRise 0.62s cubic-bezier(0.16, 1, 0.3, 1) 240ms backwards;
+}
+
+[data-vx-deck="visible"] .nw-read-more,
+[data-vx-deck="visible"] .software-card-footer,
+[data-vx-deck="visible"] .cyber-card-footer,
+.svc-stack-link,
+.svc-thought-body .svc-dual-link {
+  animation: vxRevealPop 0.56s cubic-bezier(0.16, 1, 0.3, 1) 290ms backwards;
 }
 
 /* Lens Photo Settling + Smooth GPU Hover Scale */
@@ -311,6 +372,9 @@
   .vx-scroll-beam,
   [data-vx-anim],
   [data-vx-anim] img,
+  [data-vx-deck] *,
+  .svc-stack-card *,
+  .svc-thought-card *,
   [data-vx-tilt="true"],
   [data-vx-spotlight="true"]::after {
     animation: none !important;
