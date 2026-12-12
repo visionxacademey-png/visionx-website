@@ -10,8 +10,8 @@ import InternshipPreview from "./InternshipPreview";
 import WorkshopPreview from "./WorkshopPreview";
 
 import webDevImg from "../assets/services/web-dev.jpg";
-import cloudSolutionsImg from "../assets/services/cloud-solutions.jpg";
-import aiAnalyticsImg from "../assets/real/ai-analytics.jpg";
+import enterpriseSoftwareImg from "../assets/services/enterprise-software.jpg";
+import aiSupportImg from "../assets/real/ai-support.jpg";
 
 const HERO_SLIDES = [
   {
@@ -23,17 +23,17 @@ const HERO_SLIDES = [
     line2: "Solutions",
   },
   {
-    desktop: cloudSolutionsImg,
-    mobile: cloudSolutionsImg,
-    alt: "Enterprise server infrastructure and network security racks",
+    desktop: enterpriseSoftwareImg,
+    mobile: enterpriseSoftwareImg,
+    alt: "Enterprise systems architecture and security workstation",
     eyebrow: "Best",
     line1: "Cybersecurity",
     line2: "Expertise",
   },
   {
-    desktop: aiAnalyticsImg,
-    mobile: aiAnalyticsImg,
-    alt: "Dual-monitor digital analytics and performance dashboard workstation",
+    desktop: aiSupportImg,
+    mobile: aiSupportImg,
+    alt: "Modern digital growth and marketing analytics workstation",
     eyebrow: "SEO &",
     line1: "Digital",
     line2: "Marketing",
