@@ -7,18 +7,18 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay } from "swiper/modules";
 import "./SoftwarePreview.css";
 
-import teamWorkImg from "../assets/real/team-work.jpg";
+import webDevImg from "../assets/services/web-dev.jpg";
 import mobileAppImg from "../assets/real/mobile-app.jpg";
-import techHqImg from "../assets/real/tech-hq.jpg";
-import uiuxDesignImg from "../assets/real/uiux-design.jpg";
-import aiAnalyticsImg from "../assets/real/ai-analytics.jpg";
+import enterpriseSoftwareImg from "../assets/services/enterprise-software.jpg";
+import uiuxDesignImg from "../assets/services/uiux-design.jpg";
+import cloudSolutionsImg from "../assets/services/cloud-solutions.jpg";
 
 const SERVICES = [
   {
     title: "Web Development",
     tech: "React • Node.js • MongoDB",
     desc: "Modern, scalable and responsive web applications.",
-    image: teamWorkImg,
+    image: webDevImg,
   },
   {
     title: "App Development",
@@ -30,7 +30,7 @@ const SERVICES = [
     title: "Enterprise Software",
     tech: "Java • Spring Boot • .NET",
     desc: "Secure and high-performance business systems.",
-    image: techHqImg,
+    image: enterpriseSoftwareImg,
   },
   {
     title: "UI/UX Design",
@@ -42,7 +42,7 @@ const SERVICES = [
     title: "Cloud Solutions",
     tech: "AWS • Azure • Docker",
     desc: "Reliable and scalable cloud infrastructure.",
-    image: aiAnalyticsImg,
+    image: cloudSolutionsImg,
   },
 ];
 

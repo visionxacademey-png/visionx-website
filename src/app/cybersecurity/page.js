@@ -2,9 +2,9 @@ import React from "react";
 import Image from "next/image";
 import "./CyberSecurity.css";
 
-import cyberPentestImg from "../../assets/real/cyber-pentest.jpg";
+import webDevImg from "../../assets/services/web-dev.jpg";
 import cyberSocImg from "../../assets/real/cyber-soc.jpg";
-import techHqImg from "../../assets/real/tech-hq.jpg";
+import cloudSolutionsImg from "../../assets/services/cloud-solutions.jpg";
 import aiDocsImg from "../../assets/real/ai-docs.jpg";
 import aiAnalyticsImg from "../../assets/real/ai-analytics.jpg";
 
@@ -14,7 +14,7 @@ function CyberSecurityPage() {
       title: "Penetration Testing",
       tech: "OWASP • Kali Linux • Burp Suite",
       desc: "Identify vulnerabilities before attackers do.",
-      image: cyberPentestImg,
+      image: webDevImg,
     },
     {
       title: "Network Security",
@@ -26,7 +26,7 @@ function CyberSecurityPage() {
       title: "Cloud Security",
       tech: "AWS Shield • Azure Security • IAM",
       desc: "Secure cloud workloads and prevent breaches.",
-      image: techHqImg,
+      image: cloudSolutionsImg,
     },
     {
       title: "Security Auditing",

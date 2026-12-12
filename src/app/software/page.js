@@ -12,6 +12,8 @@ import aiDocsImg from "../../assets/real/ai-docs.jpg";
 import cyberPentestImg from "../../assets/real/cyber-pentest.jpg";
 import uiuxDesignImg from "../../assets/real/uiux-design.jpg";
 import teamWorkImg from "../../assets/real/team-work.jpg";
+import enterpriseSoftwareImg from "../../assets/services/enterprise-software.jpg";
+import cloudSolutionsImg from "../../assets/services/cloud-solutions.jpg";
 
 const CORE_CAPABILITIES = [
   // Software Engineering (12)
@@ -467,7 +469,7 @@ function SoftwarePage() {
               </div>
               <div className="svc-dual-art">
                 <Image
-                  src={techHqImg}
+                  src={enterpriseSoftwareImg}
                   alt="Software and cloud engineering at VisionX"
                   fill
                   sizes="(max-width: 900px) 100vw, 220px"
@@ -498,7 +500,7 @@ function SoftwarePage() {
               </div>
               <div className="svc-dual-art">
                 <Image
-                  src={cyberSocImg}
+                  src={cloudSolutionsImg}
                   alt="Cybersecurity and AI agents at VisionX"
                   fill
                   sizes="(max-width: 900px) 100vw, 220px"

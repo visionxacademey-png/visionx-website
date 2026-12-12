@@ -9,35 +9,31 @@ import CyberSecurityPreview from "./CyberSecurityPreview";
 import InternshipPreview from "./InternshipPreview";
 import WorkshopPreview from "./WorkshopPreview";
 
-import d1 from "../assets/desktop1.jpg";
-import d2 from "../assets/desktop2.jpg";
-import d3 from "../assets/desktop3.jpg";
-
-import m1 from "../assets/mobile1.jpg";
-import m2 from "../assets/mobile2.jpg";
-import m3 from "../assets/mobile3.jpg";
+import webDevImg from "../assets/services/web-dev.jpg";
+import cloudSolutionsImg from "../assets/services/cloud-solutions.jpg";
+import aiAnalyticsImg from "../assets/real/ai-analytics.jpg";
 
 const HERO_SLIDES = [
   {
-    desktop: d1,
-    mobile: m1,
-    alt: "VisionX software development team collaborating",
+    desktop: webDevImg,
+    mobile: webDevImg,
+    alt: "Software engineering workstation with code editor",
     eyebrow: "Cutting-Edge",
     line1: "Software",
     line2: "Solutions",
   },
   {
-    desktop: d2,
-    mobile: m2,
-    alt: "VisionX cybersecurity specialists monitoring systems",
+    desktop: cloudSolutionsImg,
+    mobile: cloudSolutionsImg,
+    alt: "Enterprise server infrastructure and network security racks",
     eyebrow: "Best",
     line1: "Cybersecurity",
     line2: "Expertise",
   },
   {
-    desktop: d3,
-    mobile: m3,
-    alt: "VisionX SEO and digital marketing strategists",
+    desktop: aiAnalyticsImg,
+    mobile: aiAnalyticsImg,
+    alt: "Dual-monitor digital analytics and performance dashboard workstation",
     eyebrow: "SEO &",
     line1: "Digital",
     line2: "Marketing",

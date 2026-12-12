@@ -5,11 +5,11 @@ import Image from "next/image";
 import "./TopInternships.css";
 
 import aiSupportImg from "../assets/real/ai-support.jpg";
-import aiSalesImg from "../assets/real/ai-sales.jpg";
-import cyberSocImg from "../assets/real/cyber-soc.jpg";
-import cyberPentestImg from "../assets/real/cyber-pentest.jpg";
+import mobileAppImg from "../assets/real/mobile-app.jpg";
+import cloudSolutionsImg from "../assets/services/cloud-solutions.jpg";
+import webDevImg from "../assets/services/web-dev.jpg";
 import aiAnalyticsImg from "../assets/real/ai-analytics.jpg";
-import aiDocsImg from "../assets/real/ai-docs.jpg";
+import enterpriseSoftwareImg from "../assets/services/enterprise-software.jpg";
 
 const AI_AGENT_PRODUCTS = [
   {
@@ -20,17 +20,17 @@ const AI_AGENT_PRODUCTS = [
   {
     title: "SalesFlow AI Agent",
     desc: "Intelligent lead qualification, outreach & CRM automation",
-    image: aiSalesImg,
+    image: mobileAppImg,
   },
   {
     title: "SecurOps AI Agent",
     desc: "24/7 threat triage, log correlation & incident response",
-    image: cyberSocImg,
+    image: cloudSolutionsImg,
   },
   {
     title: "CodePilot AI Agent",
     desc: "Automated code review, testing & DevOps pipeline assistant",
-    image: cyberPentestImg,
+    image: webDevImg,
   },
   {
     title: "DataPulse AI Agent",
@@ -40,7 +40,7 @@ const AI_AGENT_PRODUCTS = [
   {
     title: "DocuMind AI Agent",
     desc: "Smart document extraction, compliance checks & workflow routing",
-    image: aiDocsImg,
+    image: enterpriseSoftwareImg,
   },
 ];
 

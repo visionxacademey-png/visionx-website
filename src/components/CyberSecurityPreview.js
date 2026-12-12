@@ -8,8 +8,8 @@ import { Autoplay } from "swiper/modules";
 import "./CyberSecurityPreview.css";
 
 import cyberSocImg from "../assets/real/cyber-soc.jpg";
-import cyberPentestImg from "../assets/real/cyber-pentest.jpg";
-import techHqImg from "../assets/real/tech-hq.jpg";
+import webDevImg from "../assets/services/web-dev.jpg";
+import cloudSolutionsImg from "../assets/services/cloud-solutions.jpg";
 import aiDocsImg from "../assets/real/ai-docs.jpg";
 import aiAnalyticsImg from "../assets/real/ai-analytics.jpg";
 
@@ -24,13 +24,13 @@ const CYBER_SERVICES = [
     title: "Penetration Testing",
     tech: "Ethical Hacking • VAPT",
     desc: "Identifying vulnerabilities before attackers exploit them.",
-    image: cyberPentestImg,
+    image: webDevImg,
   },
   {
     title: "Cloud Security",
     tech: "AWS Security • Azure Defender",
     desc: "Securing cloud workloads and enterprise environments.",
-    image: techHqImg,
+    image: cloudSolutionsImg,
   },
   {
     title: "Data Protection",

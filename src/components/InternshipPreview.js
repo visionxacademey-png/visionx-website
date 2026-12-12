@@ -5,11 +5,11 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import "./InternshipPreview.css";
 
-import teamWorkImg from "../assets/real/team-work.jpg";
+import webDevImg from "../assets/services/web-dev.jpg";
 import mobileAppImg from "../assets/real/mobile-app.jpg";
-import cyberPentestImg from "../assets/real/cyber-pentest.jpg";
-import uiuxDesignImg from "../assets/real/uiux-design.jpg";
 import aiAnalyticsImg from "../assets/real/ai-analytics.jpg";
+import uiuxDesignImg from "../assets/services/uiux-design.jpg";
+import cloudSolutionsImg from "../assets/services/cloud-solutions.jpg";
 
 const BEST_WORKS = [
   {
@@ -17,7 +17,7 @@ const BEST_WORKS = [
     title: "Full Stack Development",
     tech: ["React", "Node.js", "MongoDB"],
     desc: "Scalable web applications using modern full-stack technologies.",
-    image: teamWorkImg,
+    image: webDevImg,
   },
   {
     id: "02",
@@ -31,7 +31,7 @@ const BEST_WORKS = [
     title: "Cybersecurity",
     tech: ["Ethical Hacking", "VAPT", "SIEM"],
     desc: "Vulnerability assessment and penetration testing.",
-    image: cyberPentestImg,
+    image: aiAnalyticsImg,
   },
   {
     id: "04",
@@ -45,7 +45,7 @@ const BEST_WORKS = [
     title: "Cloud Computing",
     tech: ["AWS", "Azure", "Docker"],
     desc: "Deploying and managing scalable cloud infrastructure.",
-    image: aiAnalyticsImg,
+    image: cloudSolutionsImg,
   },
   {
     id: "06",
