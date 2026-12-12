@@ -9,18 +9,42 @@ import CyberSecurityPreview from "./CyberSecurityPreview";
 import InternshipPreview from "./InternshipPreview";
 import WorkshopPreview from "./WorkshopPreview";
 
-import d1 from "../assets/desktop1.png";
-import d2 from "../assets/desktop2.png";
-import d3 from "../assets/desktop3.png";
+import d1 from "../assets/desktop1.jpg";
+import d2 from "../assets/desktop2.jpg";
+import d3 from "../assets/desktop3.jpg";
 
 import m1 from "../assets/mobile1.jpg";
 import m2 from "../assets/mobile2.jpg";
 import m3 from "../assets/mobile3.jpg";
 
-function HomeClient() {
-  const desktopSlides = [d1, d2, d3];
-  const mobileSlides = [m1, m2, m3];
+const HERO_SLIDES = [
+  {
+    desktop: d1,
+    mobile: m1,
+    alt: "VisionX software development team collaborating",
+    eyebrow: "Cutting-Edge",
+    line1: "Software",
+    line2: "Solutions",
+  },
+  {
+    desktop: d2,
+    mobile: m2,
+    alt: "VisionX cybersecurity specialists monitoring systems",
+    eyebrow: "Best",
+    line1: "Cybersecurity",
+    line2: "Expertise",
+  },
+  {
+    desktop: d3,
+    mobile: m3,
+    alt: "VisionX SEO and digital marketing strategists",
+    eyebrow: "SEO &",
+    line1: "Digital",
+    line2: "Marketing",
+  },
+];
 
+function HomeClient() {
   const [current, setCurrent] = useState(0);
   const [isMobile, setIsMobile] = useState(false);
 
@@ -34,22 +58,20 @@ function HomeClient() {
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
-  const slides = isMobile ? mobileSlides : desktopSlides;
-
   useEffect(() => {
     const interval = setInterval(() => {
-      setCurrent((prev) => (prev + 1) % slides.length);
+      setCurrent((prev) => (prev + 1) % HERO_SLIDES.length);
     }, 5500);
 
     return () => clearInterval(interval);
-  }, [slides.length]);
+  }, []);
 
   const prevSlide = () => {
-    setCurrent((prev) => (prev - 1 + slides.length) % slides.length);
+    setCurrent((prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length);
   };
 
   const nextSlide = () => {
-    setCurrent((prev) => (prev + 1) % slides.length);
+    setCurrent((prev) => (prev + 1) % HERO_SLIDES.length);
   };
 
   return (
@@ -57,26 +79,41 @@ function HomeClient() {
       <div className="hero-stage">
         <div className="hero-inner">
           <div className="carousel-container hero-carousel">
-            {slides.map((slide, index) => (
-              <div
-                key={index}
-                className={`fade-slide fade-slide-${index} ${
-                  current === index ? "active" : ""
-                }`}
-              >
-                <Image
-                  src={slide}
-                  alt="poster"
-                  fill
-                  sizes="100vw"
-                  priority={index === 0}
-                />
-              </div>
-            ))}
+            {HERO_SLIDES.map((slide, index) => {
+              const HeadingTag = index === 0 ? "h1" : "h2";
+              const imageSrc = isMobile ? slide.mobile : slide.desktop;
+
+              return (
+                <div
+                  key={index}
+                  className={`fade-slide fade-slide-${index} ${
+                    current === index ? "active" : ""
+                  }`}
+                >
+                  <Image
+                    src={imageSrc}
+                    alt={slide.alt}
+                    fill
+                    sizes="100vw"
+                    priority={index === 0}
+                  />
+                  <div className="hero-scrim" aria-hidden="true" />
+                  <div className="hero-headline">
+                    <span className="hero-eyebrow">{slide.eyebrow}</span>
+                    <HeadingTag className="hero-title">
+                      <span className="hero-title-line">{slide.line1}</span>
+                      <span className="hero-title-line hero-title-accent">
+                        {slide.line2}
+                      </span>
+                    </HeadingTag>
+                  </div>
+                </div>
+              );
+            })}
 
             <div className="hero-controls">
               <div className="dots">
-                {slides.map((_, index) => (
+                {HERO_SLIDES.map((_, index) => (
                   <span
                     key={index}
                     className={current === index ? "dot active" : "dot"}
@@ -98,7 +135,7 @@ function HomeClient() {
                   ‹
                 </button>
                 <span>
-                  {current + 1} / {slides.length}
+                  {current + 1} / {HERO_SLIDES.length}
                 </span>
                 <button
                   type="button"
